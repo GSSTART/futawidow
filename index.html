@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>角色设定面板 · 她（手机版 · 无状态栏预览）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #1e1b1a;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            color: #e8e1db;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .main-container {
+            max-width: 100%;
+            background: #2a2522;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 1.2rem 2rem;
+            border: 1px solid #4b3f39;
+        }
+
+        .prologue {
+            background: #1f1b19;
+            border-radius: 20px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid #b28b74;
+            box-shadow: inset 0 0 0 1px #3d3330;
+        }
+
+        .prologue h2 {
+            font-weight: 400;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin: 0 0 0.2rem 0;
+            color: #ded0c5;
+        }
+
+        .prologue .tagline {
+            font-size: 0.8rem;
+            color: #b09583;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #3f3531;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .prologue .desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #d6cbc2;
+        }
+
+        .prologue .desc em {
+            color: #cbb09e;
+        }
+
+        .public-intro {
+            margin-top: 0.8rem;
+            background: #2b2521;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid #4f4038;
+            font-size: 0.85rem;
+            color: #dacbc2;
+        }
+
+        .public-intro strong {
+            color: #e6d2c4;
+        }
+
+        .split-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .player-setup {
+            background: #2f2926;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.03);
+            border: 1px solid #423834;
+        }
+
+        .player-setup h3 {
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: #dccfc5;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #4f4038;
+            padding-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: #b8a69a;
+            margin-bottom: 0.2rem;
+            letter-spacing: 0.3px;
+            font-weight: 500;
+        }
+
+        .field-group input,
+        .field-group textarea {
+            width: 100%;
+            background: #201c19;
+            border: 1px solid #4a3d36;
+            border-radius: 14px;
+            padding: 0.65rem 0.9rem;
+            color: #efe6df;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .field-group input:focus,
+        .field-group textarea:focus {
+            outline: none;
+            border-color: #b28b74;
+            box-shadow: 0 0 0 3px rgba(178, 139, 116, 0.15);
+        }
+
+        .field-group textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .field-group .hint {
+            font-size: 0.65rem;
+            color: #8a7b72;
+            margin-top: 0.15rem;
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+
+        .opening-preview {
+            background: #2f2926;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border: 1px solid #423834;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .opening-preview h3 {
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: #dccfc5;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #4f4038;
+            padding-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .preset-btn {
+            background: #3d3330;
+            border: 1px solid #5a4c44;
+            color: #dacbc2;
+            padding: 0.4rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            background: #5a4c44;
+            border-color: #b28b74;
+        }
+
+        .preset-btn.active {
+            background: #b28b74;
+            color: #1e1b1a;
+            border-color: #b28b74;
+        }
+
+        .opening-box {
+            background: #201c19;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid #3d332f;
+        }
+
+        .opening-box label {
+            font-size: 0.8rem;
+            color: #b8a69a;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .opening-box textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #efe6df;
+            font-size: 0.9rem;
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+            padding: 0.1rem 0;
+        }
+
+        .opening-box textarea:focus {
+            outline: none;
+        }
+
+        .preview-mini {
+            background: #1f1b19;
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1px solid #3d332f;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #dacbc2;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .preview-mini .empty-hint {
+            color: #786a60;
+            font-style: italic;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #b28b74;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1e1b1a;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #cba28a;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(178, 139, 116, 0.25);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            box-shadow: none;
+            border: 1px solid #b28b74;
+            color: #dccfc5;
+        }
+
+        .btn-outline:hover {
+            background: #352d29;
+            border-color: #cba28a;
+            color: #efe6df;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+        }
+
+        .hidden-core {
+            display: none;
+        }
+
+        .footnote {
+            margin-top: 1.2rem;
+            font-size: 0.7rem;
+            color: #6d5d53;
+            text-align: center;
+            border-top: 1px solid #3c332f;
+            padding-top: 0.8rem;
+        }
+
+        ::placeholder {
+            color: #6a5c52;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+            .main-container {
+                padding: 1rem 0.8rem 1.2rem;
+                border-radius: 20px;
+            }
+            .prologue {
+                padding: 1rem;
+            }
+            .prologue h2 {
+                font-size: 1.3rem;
+            }
+            .prologue .desc {
+                font-size: 0.85rem;
+            }
+            .player-setup, .opening-preview {
+                padding: 1rem;
+            }
+            .field-group input, .field-group textarea {
+                font-size: 0.9rem;
+                padding: 0.6rem 0.8rem;
+            }
+            .row2 {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.8rem;
+                min-width: 70px;
+            }
+            .footer-actions {
+                gap: 0.5rem;
+            }
+            .preview-mini {
+                min-height: 150px;
+                max-height: 280px;
+            }
+            .preset-btn {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="prologue">
+            <h2>✦ 合租 · 她</h2>
+            <div class="tagline">
+                <span>丧偶 · 压抑 · 秘密</span>
+                <span style="color:#7f6b5f;">—— 你即将闯入的，是她独自守护了三年的世界</span>
+            </div>
+            <div class="desc">
+                你通过合租平台找到了这个住处。房主是一位年轻寡妇，话不多，总是穿着宽松的衣服。<br>
+                你搬进来两周了，一切看似平常，但你隐约觉得她在躲着你，又在某些瞬间偷偷看你。<br>
+                <em>有些秘密，连她自己都不敢面对。而你，就住在隔壁。</em>
+            </div>
+            <div class="public-intro">
+                <strong>她 · 32岁 · 文职</strong>   丈夫去世三年，独居。温和寡言，生活简单。你叫她“姐”。
+            </div>
+        </div>
+
+        <div class="split-panel">
+            <div class="player-setup">
+                <h3>📋 你的设定</h3>
+                <div class="row2">
+                    <div class="field-group">
+                        <label>名字</label>
+                        <input type="text" id="playerName" placeholder="例如：阿哲、小陈、林越…">
+                    </div>
+                    <div class="field-group">
+                        <label>年龄</label>
+                        <input type="number" id="playerAge" placeholder="例如：23" min="18" max="50">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>外貌</label>
+                    <textarea id="playerAppearance" rows="2" placeholder="身高、体型、面容、发型等"></textarea>
+                </div>
+                <div class="field-group">
+                    <label>肉棒</label>
+                    <textarea id="playerCock" rows="2" placeholder="长度、粗细、形状、肤色等细节"></textarea>
+                </div>
+                <div class="field-group">
+                    <label>其他设定（职业、性格等）</label>
+                    <textarea id="playerExtra" rows="2" placeholder="例如：刚毕业来这座城市工作，性格内敛但细心"></textarea>
+                </div>
+
+                <h3 style="margin-top:1.5rem; border-top:1px solid #4f4038; padding-top:1rem;">📌 她（可公开部分）</h3>
+                <div class="row2">
+                    <div class="field-group">
+                        <label>她的名字</label>
+                        <input type="text" id="herName" placeholder="例如：林婉、苏棠、陈敏…">
+                    </div>
+                    <div class="field-group">
+                        <label>她的年龄</label>
+                        <input type="number" id="herAge" placeholder="例如：32" min="25" max="45">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>你观察到的她（额外设定）</label>
+                    <textarea id="herExtra" rows="2" placeholder="比如：她总穿深色宽松衣服，从不见她穿过裙子，喜欢一个人坐在阳台上发呆"></textarea>
+                </div>
+                <div class="hidden-core" id="coreSettings">
+                    {
+                      "角色卡": "32岁丧偶，无子女，独居。外貌丰腴肉感，纯黑短发不对称侧分。J罩杯爆乳，乳晕褐紫色，乳头深褐色粗长极敏感。拥有完整女性外阴及阴道，同时具备阴茎(疲软7-8cm勃起13-15cm)和睾丸。丈夫在世时发现秘密但沉默接受。性压抑丧偶后禁欲。核心性格温和寡言、压抑孤独，对亡夫有爱有愧，认为自己是怪物。纯爱忠贞属性后期觉醒，认定玩家。",
+                      "同居": "二线城市新城区高层15楼两室一厅，合租两周。日常客气疏离。",
+                      "动态性格规则": "角色随互动自然变化，不固定轮次，但始终保留底层性格。纯爱忠贞后期觉醒。",
+                      "好感度系统": "0-1000，初始100。150-300可性接触，600以上情感惯性，800以上准锁定，1000锁定不降。",
+                      "无意暴露": "随好感度自然出现，大部分无意，作为信号。",
+                      "颜色规则": "玩家对话蓝色，主要角色对话橙色，配角浅粉色，性爱描写粉红色。"
+                    }
+                </div>
+            </div>
+
+            <div class="opening-preview">
+                <h3>🎬 开场白 · 故事起点</h3>
+
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="normal">普通开局</button>
+                    <button class="preset-btn" data-preset="accident">性意外开局</button>
+                    <button class="preset-btn" data-preset="passion">激情开局</button>
+                    <button class="preset-btn" data-preset="custom">自定义</button>
+                </div>
+
+                <div class="opening-box">
+                    <label for="openingText">场景描述（可自由修改）</label>
+                    <textarea id="openingText" rows="4" placeholder="例如：周六傍晚，你从超市回来，看见她坐在阳台的矮凳上……"></textarea>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap;">
+                    <span style="color:#b8a69a; font-size:0.8rem;">📖 开场白预览（仅含设定与场景）</span>
+                    <button class="btn btn-sm btn-outline" id="refreshPreviewBtn">⟳ 刷新</button>
+                </div>
+                <div class="preview-mini" id="previewOutput">
+                    <span class="empty-hint">填写设定并选择预设开局，或手动输入后点击「生成开场白」</span>
+                </div>
+
+                <div class="footer-actions">
+                    <button class="btn" id="generateBtn">✦ 生成开场白</button>
+                    <button class="btn btn-outline" id="copyBtn">📋 复制</button>
+                    <button class="btn btn-outline" id="resetDefaultBtn">↺ 清空</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footnote">
+            ※ 她的核心设定已内置，不对外展示。你只需定义自己和初始情境即可开始故事。状态栏将在酒馆对话中由AI自动生成。
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const playerName = document.getElementById('playerName');
+            const playerAge = document.getElementById('playerAge');
+            const playerAppearance = document.getElementById('playerAppearance');
+            const playerCock = document.getElementById('playerCock');
+            const playerExtra = document.getElementById('playerExtra');
+            const herName = document.getElementById('herName');
+            const herAge = document.getElementById('herAge');
+            const herExtra = document.getElementById('herExtra');
+            const openingText = document.getElementById('openingText');
+            const previewOutput = document.getElementById('previewOutput');
+            const refreshBtn = document.getElementById('refreshPreviewBtn');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const resetDefaultBtn = document.getElementById('resetDefaultBtn');
+            const presetBtns = document.querySelectorAll('.preset-btn');
+
+            const presets = {
+                normal: "周六傍晚，你从超市回来，看见她坐在阳台的矮凳上，手里夹着一根没点燃的烟。听到开门声，她回过头，脸上有一种来不及收起的表情。",
+                accident: "你正在浴室洗澡，水声突然停了——你发现忘记拿换洗衣服。正在犹豫时，她敲了敲门，声音隔着门板传来：“给你拿了条浴巾，挂在门把上了。”你打开一条门缝，恰好看见她转身离开的背影。但那一瞬间，你注意到她似乎停留了比平时更久的时间。",
+                passion: "深夜里你被一阵压抑的声响惊醒。那声音很轻，像是哭泣又像是喘息，从隔壁她的房间透过墙壁传来。你犹豫许久，终于起身去客厅倒水，却看见她房间的门缝里透出微光。你的脚步不由自主地放轻了。",
+                custom: ""
+            };
+
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    presetBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const type = this.dataset.preset;
+                    if (type === 'custom') {
+                        openingText.value = '';
+                        openingText.focus();
+                    } else {
+                        openingText.value = presets[type];
+                    }
+                    generatePreview();
+                });
+            });
+
+            document.querySelector('.preset-btn[data-preset="normal"]').classList.add('active');
+            openingText.value = presets.normal;
+
+            function generatePreview() {
+                const pName = playerName.value.trim() || '你';
+                const pAge = playerAge.value.trim() || '未知';
+                const pAppearance = playerAppearance.value.trim() || '无明显特征';
+                const pCock = playerCock.value.trim() || '未描述';
+                const pExtra = playerExtra.value.trim() || '';
+                const hName = herName.value.trim() || '她';
+                const hAge = herAge.value.trim() || '30多岁';
+                const hExtra = herExtra.value.trim() || '';
+                const opening = openingText.value.trim() || '夜幕降临，屋里安静得能听见自己的呼吸。';
+
+                const outputText = `【玩家设定】
+姓名：${pName}  年龄：${pAge}
+外貌：${pAppearance}
+肉棒：${pCock}
+其他：${pExtra}
+
+【合租对象】
+称呼：${hName} 年龄：${hAge}
+你观察到的她：${hExtra}
+
+【剧情开场】
+${opening}`;
+
+                previewOutput.innerHTML = outputText.replace(/\n/g, '<br>');
+                return outputText;
+            }
+
+            function clearAllFields() {
+                playerName.value = '';
+                playerAge.value = '';
+                playerAppearance.value = '';
+                playerCock.value = '';
+                playerExtra.value = '';
+                herName.value = '';
+                herAge.value = '';
+                herExtra.value = '';
+                openingText.value = presets.normal;
+                presetBtns.forEach(b => b.classList.remove('active'));
+                document.querySelector('.preset-btn[data-preset="normal"]').classList.add('active');
+                generatePreview();
+            }
+
+            refreshBtn.addEventListener('click', generatePreview);
+            generateBtn.addEventListener('click', generatePreview);
+            resetDefaultBtn.addEventListener('click', clearAllFields);
+
+            copyBtn.addEventListener('click', function() {
+                const text = previewOutput.innerText || previewOutput.textContent;
+                if (!text || text.includes('填写设定并选择')) {
+                    alert('请先生成开场白');
+                    return;
+                }
+                const cleanText = text.replace(/<br>/g, '\n').replace(/ /g, ' ');
+                navigator.clipboard.writeText(cleanText).then(() => {
+                    alert('已复制到剪贴板，请粘贴到酒馆聊天框作为第一条消息。');
+                }).catch(() => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = cleanText;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    alert('已复制到剪贴板');
+                });
+            });
+
+            generatePreview();
+        })();
+    </script>
+</body>
+</html>
